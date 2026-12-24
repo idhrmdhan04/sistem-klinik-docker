@@ -8,4 +8,5 @@ venv/
 .vscode/
 LAPORAN_PENDETEKSI_WARNA_PISANG*.docx
 ~$*.docx
+*.tmp
 
