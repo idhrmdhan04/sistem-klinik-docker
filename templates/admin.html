@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Admin Panel — Sistem Klinik Sehat{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Admin Panel &amp; Security Audit Log</h1>
+    <p class="subtitle">Halaman khusus administrator yang dilindungi RBAC (@admin_required).</p>
+  </div>
+  <span class="badge badge-admin">Area Terproteksi ADMIN</span>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <h2 class="card-title">Daftar Pengguna &amp; Role (RBAC)</h2>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Username</th>
+          <th>Nama Lengkap</th>
+          <th>Role</th>
+          <th>Hak Akses</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in users %}
+        <tr>
+          <td><span class="badge badge-code">#{{ u.id }}</span></td>
+          <td><strong>{{ u.username }}</strong></td>
+          <td>{{ u.full_name }}</td>
+          <td>
+            <span class="badge {{ 'badge-admin' if u.role == 'ADMIN' else 'badge-user' }}">
+              {{ u.role }}
+            </span>
+          </td>
+          <td>{{ 'Create, Read, Update, Delete + Admin Panel' if u.role == 'ADMIN' else 'Read-Only (Least Privilege)' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <h2 class="card-title">Audit Log Aktivitas Keamanan (Zero Trust Monitoring)</h2>
+    <span class="subtitle">30 aktivitas terakhir</span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Waktu</th>
+          <th>Username</th>
+          <th>Role</th>
+          <th>Aksi</th>
+          <th>Target</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for log in logs %}
+        <tr>
+          <td>{{ log.timestamp }}</td>
+          <td><strong>{{ log.username }}</strong></td>
+          <td>{{ log.role }}</td>
+          <td><span class="badge badge-code">{{ log.action }}</span></td>
+          <td>{{ log.target }}</td>
+          <td>
+            <span class="badge {{ 'badge-success' if log.status == 'SUCCESS' else 'badge-danger' }}">
+              {{ log.status }}
+            </span>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="6" class="subtitle">Belum ada catatan aktivitas.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

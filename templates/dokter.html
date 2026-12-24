@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}Data Dokter — Sistem Klinik Sehat{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Data Dokter</h1>
+    <p class="subtitle">
+      {% if session.get('role') == 'ADMIN' %}
+        Mode ADMIN: Anda dapat mengelola daftar tenaga medis klinik.
+      {% else %}
+        Mode USER (Least Privilege): Anda hanya dapat melihat daftar dokter.
+      {% endif %}
+    </p>
+  </div>
+  <span class="badge {{ 'badge-admin' if session.get('role') == 'ADMIN' else 'badge-user' }}">
+    Hak Akses: {{ 'CRUD (ADMIN)' if session.get('role') == 'ADMIN' else 'Read-Only (USER)' }}
+  </span>
+</div>
+
+{% if session.get('role') == 'ADMIN' %}
+<div class="card">
+  <div class="card-header">
+    <h2 class="card-title">Tambah Dokter Baru</h2>
+  </div>
+  <form method="POST" action="{{ url_for('dokter_add') }}" class="form-grid">
+    <div class="form-group">
+      <label>Kode Dokter</label>
+      <input type="text" name="kode_dokter" placeholder="DR-004" required />
+    </div>
+    <div class="form-group">
+      <label>Nama Dokter</label>
+      <input type="text" name="nama" placeholder="dr. Nama Dokter" required />
+    </div>
+    <div class="form-group">
+      <label>Spesialisasi</label>
+      <input type="text" name="spesialisasi" placeholder="Dokter Umum" required />
+    </div>
+    <div class="form-group">
+      <label>Poli</label>
+      <input type="text" name="poli" placeholder="Poli Umum" required />
+    </div>
+    <div class="form-group">
+      <button type="submit" class="btn btn-primary" style="width: 100%;">+ Tambah Dokter</button>
+    </div>
+  </form>
+</div>
+{% endif %}
+
+<div class="card">
+  <div class="card-header">
+    <h2 class="card-title">Daftar Dokter Klinik</h2>
+    <span class="subtitle">Total: {{ dokter_list|length }} dokter</span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Kode</th>
+          <th>Nama Dokter</th>
+          <th>Spesialisasi</th>
+          <th>Poli</th>
+          {% if session.get('role') == 'ADMIN' %}
+          <th>Aksi</th>
+          {% endif %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for d in dokter_list %}
+        <tr>
+          <td><span class="badge badge-code">{{ d.kode_dokter }}</span></td>
+          <td><strong>{{ d.nama }}</strong></td>
+          <td>{{ d.spesialisasi }}</td>
+          <td><span class="badge badge-admin">{{ d.poli }}</span></td>
+          {% if session.get('role') == 'ADMIN' %}
+          <td>
+            <form method="POST" action="{{ url_for('dokter_delete', dokter_id=d.id) }}" style="display:inline;"
+                  onsubmit="return confirm('Hapus data dokter {{ d.nama }}?');">
+              <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
+            </form>
+          </td>
+          {% endif %}
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="5" class="subtitle">Belum ada data dokter.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

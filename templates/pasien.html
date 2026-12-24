@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}Data Pasien — Sistem Klinik Sehat{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Data Pasien</h1>
+    <p class="subtitle">
+      {% if session.get('role') == 'ADMIN' %}
+        Mode ADMIN: Anda dapat melihat, menambah, dan menghapus data pasien.
+      {% else %}
+        Mode USER (Least Privilege): Anda hanya memiliki hak akses melihat data pasien.
+      {% endif %}
+    </p>
+  </div>
+  <span class="badge {{ 'badge-admin' if session.get('role') == 'ADMIN' else 'badge-user' }}">
+    Hak Akses: {{ 'CRUD (ADMIN)' if session.get('role') == 'ADMIN' else 'Read-Only (USER)' }}
+  </span>
+</div>
+
+{% if session.get('role') == 'ADMIN' %}
+<div class="card">
+  <div class="card-header">
+    <h2 class="card-title">Tambah Pasien Baru</h2>
+  </div>
+  <form method="POST" action="{{ url_for('pasien_add') }}" class="form-grid">
+    <div class="form-group">
+      <label>No. Rekam Medis</label>
+      <input type="text" name="no_rm" placeholder="RM-2026-004" required />
+    </div>
+    <div class="form-group">
+      <label>Nama Lengkap</label>
+      <input type="text" name="nama" placeholder="Nama lengkap pasien" required />
+    </div>
+    <div class="form-group">
+      <label>Umur (Tahun)</label>
+      <input type="number" name="umur" min="0" max="120" placeholder="25" required />
+    </div>
+    <div class="form-group">
+      <label>Keluhan Utama</label>
+      <input type="text" name="keluhan" placeholder="Keluhan pasien" required />
+    </div>
+    <div class="form-group">
+      <button type="submit" class="btn btn-primary" style="width: 100%;">+ Tambah Pasien</button>
+    </div>
+  </form>
+</div>
+{% endif %}
+
+<div class="card">
+  <div class="card-header">
+    <h2 class="card-title">Daftar Rekam Medis Pasien</h2>
+    <span class="subtitle">Total: {{ pasien_list|length }} pasien</span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>No. RM</th>
+          <th>Nama Pasien</th>
+          <th>Umur</th>
+          <th>Keluhan</th>
+          <th>Tanggal Daftar</th>
+          {% if session.get('role') == 'ADMIN' %}
+          <th>Aksi</th>
+          {% endif %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in pasien_list %}
+        <tr>
+          <td><span class="badge badge-code">{{ p.no_rm }}</span></td>
+          <td><strong>{{ p.nama }}</strong></td>
+          <td>{{ p.umur }} thn</td>
+          <td>{{ p.keluhan }}</td>
+          <td>{{ p.tanggal_daftar }}</td>
+          {% if session.get('role') == 'ADMIN' %}
+          <td>
+            <form method="POST" action="{{ url_for('pasien_delete', pasien_id=p.id) }}" style="display:inline;"
+                  onsubmit="return confirm('Hapus data pasien {{ p.nama }}?');">
+              <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
+            </form>
+          </td>
+          {% endif %}
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="6" class="subtitle">Belum ada data pasien.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

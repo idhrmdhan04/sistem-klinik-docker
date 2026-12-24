@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}Jadwal Pemeriksaan — Sistem Klinik Sehat{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Jadwal Pemeriksaan</h1>
+    <p class="subtitle">
+      {% if session.get('role') == 'ADMIN' %}
+        Mode ADMIN: Anda dapat membuat, memperbarui status, dan menghapus jadwal pemeriksaan.
+      {% else %}
+        Mode USER (Least Privilege): Anda hanya dapat melihat jadwal pemeriksaan.
+      {% endif %}
+    </p>
+  </div>
+  <span class="badge {{ 'badge-admin' if session.get('role') == 'ADMIN' else 'badge-user' }}">
+    Hak Akses: {{ 'CRUD (ADMIN)' if session.get('role') == 'ADMIN' else 'Read-Only (USER)' }}
+  </span>
+</div>
+
+{% if session.get('role') == 'ADMIN' %}
+<div class="card">
+  <div class="card-header">
+    <h2 class="card-title">Buat Jadwal Pemeriksaan Baru</h2>
+  </div>
+  <form method="POST" action="{{ url_for('jadwal_add') }}" class="form-grid">
+    <div class="form-group">
+      <label>Pasien</label>
+      <select name="pasien_id" required>
+        {% for p in pasien_list %}
+          <option value="{{ p.id }}">{{ p.no_rm }} - {{ p.nama }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Dokter</label>
+      <select name="dokter_id" required>
+        {% for d in dokter_list %}
+          <option value="{{ d.id }}">{{ d.nama }} ({{ d.poli }})</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Tanggal</label>
+      <input type="date" name="tanggal" required />
+    </div>
+    <div class="form-group">
+      <label>Jam</label>
+      <input type="time" name="jam" required />
+    </div>
+    <div class="form-group">
+      <button type="submit" class="btn btn-primary" style="width: 100%;">+ Simpan Jadwal</button>
+    </div>
+  </form>
+</div>
+{% endif %}
+
+<div class="card">
+  <div class="card-header">
+    <h2 class="card-title">Daftar Jadwal Kunjungan</h2>
+    <span class="subtitle">Total: {{ jadwal_list|length }} jadwal</span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Pasien</th>
+          <th>Dokter</th>
+          <th>Poli</th>
+          <th>Tanggal</th>
+          <th>Jam</th>
+          <th>Status</th>
+          {% if session.get('role') == 'ADMIN' %}
+          <th>Aksi</th>
+          {% endif %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for j in jadwal_list %}
+        <tr>
+          <td><strong>{{ j.nama_pasien }}</strong> <span class="subtitle">({{ j.no_rm }})</span></td>
+          <td>{{ j.nama_dokter }}</td>
+          <td><span class="badge badge-code">{{ j.poli }}</span></td>
+          <td>{{ j.tanggal }}</td>
+          <td>{{ j.jam }} WIB</td>
+          <td>
+            <span class="badge {{ 'badge-success' if j.status == 'Selesai' else 'badge-warning' }}">
+              {{ j.status }}
+            </span>
+          </td>
+          {% if session.get('role') == 'ADMIN' %}
+          <td>
+            <div style="display: flex; gap: 0.4rem;">
+              {% if j.status != 'Selesai' %}
+              <form method="POST" action="{{ url_for('jadwal_update_status', jadwal_id=j.id) }}">
+                <input type="hidden" name="status" value="Selesai" />
+                <button type="submit" class="btn btn-secondary btn-sm">Selesai</button>
+              </form>
+              {% endif %}
+              <form method="POST" action="{{ url_for('jadwal_delete', jadwal_id=j.id) }}"
+                    onsubmit="return confirm('Hapus jadwal ini?');">
+                <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
+              </form>
+            </div>
+          </td>
+          {% endif %}
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="7" class="subtitle">Belum ada jadwal pemeriksaan.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

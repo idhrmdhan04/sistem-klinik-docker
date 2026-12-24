@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — Sistem Klinik Sehat</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=3" />
+</head>
+<body class="login-page-body">
+  <div class="login-bg-orb orb-1"></div>
+  <div class="login-bg-orb orb-2"></div>
+
+  <div class="login-shell">
+    <!-- Panel Kiri: Visual Medis Biru Cerah -->
+    <section class="login-visual">
+      <div class="visual-top">
+        <div class="visual-brand">
+          <div class="visual-logo">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+          </div>
+          <div>
+            <strong>Klinik Sehat</strong>
+            <span>Digital Medical System</span>
+          </div>
+        </div>
+
+        <div class="live-status">
+          <span class="pulse-dot"></span>
+          <span>Secure Container Active</span>
+        </div>
+      </div>
+
+      <div class="visual-center">
+        <div class="ecg-badge">
+          <svg class="ecg-svg" viewBox="0 0 260 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path class="ecg-line" d="M2 28 H58 L72 28 L82 10 L94 46 L106 18 L114 28 H165 L178 14 L189 42 L200 22 L208 28 H258"
+                  stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <h2>Manajemen Klinik Modern,<br/>Cepat &amp; Terlindungi.</h2>
+        <p>
+          Kelola data pasien, dokter, dan jadwal pemeriksaan dalam satu platform terpadu dengan kontrol keamanan berlapis.
+        </p>
+
+        <div class="feature-list">
+          <div class="feature-item">
+            <div class="feature-ico">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <div>
+              <strong>RBAC &amp; Least Privilege</strong>
+              <span>Pemisahan ketat hak akses ADMIN dan USER</span>
+            </div>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-ico">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+            </div>
+            <div>
+              <strong>Password Hash &amp; Env Secret</strong>
+              <span>Tanpa kredensial hard-code di source code</span>
+            </div>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-ico">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+              </svg>
+            </div>
+            <div>
+              <strong>Zero Trust Audit Monitoring</strong>
+              <span>Setiap login &amp; akses terlarang tercatat otomatis</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="visual-footer">
+        <span>© 2026 Sistem Klinik Sehat</span>
+        <span>Python Flask • Docker Non-Root</span>
+      </div>
+    </section>
+
+    <!-- Panel Kanan: Form Login Interaktif -->
+    <section class="login-form-panel">
+      <div class="login-form-inner">
+        <div class="form-welcome">
+          <span class="welcome-chip">Portal Autentikasi</span>
+          <h1>Selamat Datang Kembali</h1>
+          <p class="subtitle">Silakan pilih profil peran lalu masukkan kredensial Anda.</p>
+        </div>
+
+        <!-- Pemilih Role Interaktif (hanya mengisi username & info hak akses, TANPA password) -->
+        <div class="role-switcher" role="tablist" aria-label="Pilih Profil Akses">
+          <button type="button" class="role-tab active" data-role="ADMIN" data-username="admin"
+                  data-desc="Akses penuh CRUD Pasien, Dokter, Jadwal &amp; Admin Audit Panel.">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            Administrator
+          </button>
+          <button type="button" class="role-tab" data-role="USER" data-username="staf"
+                  data-desc="Akses Read-Only (Least Privilege): hanya melihat data klinik.">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+            Staf / User
+          </button>
+        </div>
+
+        <div class="role-hint" id="roleHint">
+          <strong>Info Hak Akses (ADMIN):</strong> Akses penuh CRUD Pasien, Dokter, Jadwal &amp; Admin Audit Panel.
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="alert alert-{{ category }} {{ 'shake-alert' if category == 'danger' else '' }}">
+                {{ message }}
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('login') }}" id="loginForm">
+          <div class="form-group">
+            <label for="username">Username</label>
+            <div class="input-icon-wrap">
+              <span class="input-left-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                  <circle cx="12" cy="7" r="4"/>
+                </svg>
+              </span>
+              <input type="text" id="username" name="username" required autofocus
+                     placeholder="Masukkan username (mis. admin / staf)" autocomplete="username" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="input-icon-wrap">
+              <span class="input-left-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2"/>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+              </span>
+              <input type="password" id="password" name="password" required
+                     placeholder="Masukkan password Anda" autocomplete="current-password" />
+              <button type="button" class="toggle-pass-btn" id="togglePass" aria-label="Tampilkan password" title="Tampilkan / Sembunyikan Password">
+                <svg id="eyeOpen" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+                <svg id="eyeClosed" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                  <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                  <line x1="1" y1="1" x2="23" y2="23"/>
+                </svg>
+              </button>
+            </div>
+            <div class="caps-warning" id="capsWarning" style="display:none;">
+              Peringatan: Tombol Caps Lock sedang aktif.
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary login-submit-btn" id="submitBtn">
+            <span class="btn-label">Masuk ke Dashboard</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </button>
+        </form>
+
+        <div class="security-note">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          <span>Sesi terenkripsi HttpOnly • Setiap aktivitas login dipantau</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Interaktif 1: Role Switcher (mengisi username & memperbarui info hak akses)
+    const roleTabs = document.querySelectorAll('.role-tab');
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+    const roleHint = document.getElementById('roleHint');
+
+    roleTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        roleTabs.forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active');
+        const role = tab.dataset.role;
+        const uname = tab.dataset.username;
+        const desc = tab.dataset.desc;
+        usernameInput.value = uname;
+        roleHint.innerHTML = `<strong>Info Hak Akses (${role}):</strong> ${desc}`;
+        passwordInput.focus();
+      });
+    });
+
+    // Interaktif 2: Toggle Show / Hide Password
+    const togglePass = document.getElementById('togglePass');
+    const eyeOpen = document.getElementById('eyeOpen');
+    const eyeClosed = document.getElementById('eyeClosed');
+
+    togglePass.addEventListener('click', () => {
+      const isPassword = passwordInput.type === 'password';
+      passwordInput.type = isPassword ? 'text' : 'password';
+      eyeOpen.style.display = isPassword ? 'none' : 'block';
+      eyeClosed.style.display = isPassword ? 'block' : 'none';
+      passwordInput.focus();
+    });
+
+    // Interaktif 3: Deteksi Caps Lock saat mengetik password
+    const capsWarning = document.getElementById('capsWarning');
+    passwordInput.addEventListener('keyup', (e) => {
+      if (e.getModifierState && e.getModifierState('CapsLock')) {
+        capsWarning.style.display = 'block';
+      } else {
+        capsWarning.style.display = 'none';
+      }
+    });
+
+    // Interaktif 4: Loading state tombol submit
+    const loginForm = document.getElementById('loginForm');
+    const submitBtn = document.getElementById('submitBtn');
+    loginForm.addEventListener('submit', () => {
+      submitBtn.classList.add('is-loading');
+      submitBtn.querySelector('.btn-label').textContent = 'Memverifikasi...';
+    });
+  </script>
+</body>
+</html>

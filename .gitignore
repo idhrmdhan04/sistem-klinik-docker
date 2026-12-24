@@ -1,0 +1,11 @@
+.env
+data/
+*.db
+__pycache__/
+*.pyc
+.venv/
+venv/
+.vscode/
+LAPORAN_PENDETEKSI_WARNA_PISANG*.docx
+~$*.docx
+

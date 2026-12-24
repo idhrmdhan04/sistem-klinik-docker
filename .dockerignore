@@ -1,0 +1,23 @@
+# Jangan pernah memasukkan file secret/environment ke dalam Docker Image
+.env
+.env.*
+!.env.example
+
+# Abaikan database lokal dan cache Python
+data/
+*.db
+*.sqlite3
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Abaikan file Git, IDE, dan dokumentasi laporan
+.git/
+.gitignore
+.vscode/
+*.md
+*.pdf
+*.docx
+screenshots/
